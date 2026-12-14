@@ -1,0 +1,30 @@
+name: Ideen-Agent
+
+on:
+  schedule:
+    # Jeden Tag um 6:00 UTC = 7:00 Uhr deutscher Winterzeit (8:00 Uhr im Sommer).
+    - cron: "0 6 * * *"
+  # Erlaubt den Knopf "Run workflow", um den Agenten von Hand zu starten.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ideen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Ideen sammeln und Issue anlegen
+        run: python -m ideen_agent
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
