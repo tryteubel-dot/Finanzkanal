@@ -1,0 +1,79 @@
+# Einstellungen für den Ideen-Agenten.
+# Diese Datei darfst du gerne selbst ändern (z. B. direkt auf github.com
+# mit dem Stift-Symbol). Zeilen mit # sind nur Kommentare.
+
+[ki]
+# Welches Claude-Modell die Ideen schreibt.
+modell = "claude-opus-5-5"
+# Wie viele Video-Ideen pro Tag vorgeschlagen werden.
+anzahl_ideen = 5
+
+[markt]
+# Ab wie viel Prozent Tagesbewegung ein Kurs als "krass" gilt.
+schwelle_prozent = 3.0
+
+# Was wir jeden Tag beobachten. Links steht das Kürzel bei Yahoo Finance,
+# rechts der Name, der im Video verwendet wird.
+[markt.werte]
+"^GDAXI" = "DAX"
+"^GSPC" = "S&P 500"
+"^IXIC" = "Nasdaq"
+"^STOXX50E" = "Euro Stoxx 50"
+"BTC-USD" = "Bitcoin"
+"GC=F" = "Gold"
+"CL=F" = "Öl (WTI)"
+"EURUSD=X" = "Euro/Dollar"
+"NVDA" = "Nvidia"
+"TSLA" = "Tesla"
+"AAPL" = "Apple"
+"MSFT" = "Microsoft"
+"AMZN" = "Amazon"
+"META" = "Meta"
+"GOOGL" = "Alphabet (Google)"
+"SAP.DE" = "SAP"
+"RHM.DE" = "Rheinmetall"
+"SIE.DE" = "Siemens"
+"ALV.DE" = "Allianz"
+
+[nachrichten]
+# RSS-Feeds von Nachrichtenseiten. Wenn ein Feed mal nicht geht,
+# wird er einfach übersprungen.
+feeds = [
+  "https://www.tagesschau.de/wirtschaft/finanzen/index~rss2.xml",
+  "https://www.n-tv.de/wirtschaft/rss",
+  "https://www.finanzen.net/rss/news",
+  "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+  "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+  "https://finance.yahoo.com/news/rssindex",
+]
+max_pro_feed = 15
+
+[reddit]
+subreddits = ["wallstreetbets", "stocks", "investing", "Finanzen", "mauerstrassenwetten"]
+max_pro_subreddit = 15
+
+[erklaervideos]
+# Themen für ruhige Tage. Der Agent nimmt reihum eins davon (oder schlägt
+# selbst ein passenderes vor).
+themen = [
+  "Was ist ein ETF?",
+  "Was ist das KGV (Kurs-Gewinn-Verhältnis)?",
+  "Was ist eine Dividende?",
+  "Was ist der Leitzins und warum bewegt er die Börse?",
+  "Was ist Inflation?",
+  "Was ist ein Short Squeeze?",
+  "Was sind Optionen (Calls und Puts)?",
+  "Was ist ein Aktiensplit?",
+  "Was ist die Marktkapitalisierung?",
+  "Was ist ein Börsengang (IPO)?",
+  "Was sind Anleihen?",
+  "Was ist der Zinseszins-Effekt?",
+  "Was ist ein Bärenmarkt und ein Bullenmarkt?",
+  "Was sind Quartalszahlen und warum sind sie so wichtig?",
+  "Was ist Diversifikation?",
+  "Was ist ein Sparplan?",
+  "Was ist der Unterschied zwischen DAX und S&P 500?",
+  "Was ist ein Leerverkauf (Short)?",
+  "Was ist Volatilität?",
+  "Was ist die Abgeltungssteuer?",
+]
