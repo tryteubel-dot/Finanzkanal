@@ -115,7 +115,14 @@ def erstelle_issue(titel_text: str, text: str) -> str | None:
     if offen.ok:
         for issue in offen.json():
             if issue["title"] == titel_text:
-                log.info("Issue für heute gibt es schon: %s", issue["html_url"])
+                # Noch nichts angehakt? Dann mit den neuen Ideen überschreiben
+                # (z. B. nachdem der Claude-Schlüssel hinterlegt wurde).
+                if "- [x]" not in (issue.get("body") or "").lower():
+                    requests.patch(f"{api}/issues/{issue['number']}", headers=headers, timeout=20,
+                                   json={"body": text, "state": "open"}).raise_for_status()
+                    log.info("Issue für heute aktualisiert: %s", issue["html_url"])
+                else:
+                    log.info("Issue für heute ist schon angehakt, bleibt unverändert: %s", issue["html_url"])
                 return issue["html_url"]
 
     # Label anlegen, falls es noch fehlt (422 = gibt es schon).
